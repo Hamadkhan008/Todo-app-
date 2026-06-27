@@ -1,0 +1,62 @@
+/* Google Fonts — display (Sora), body (Inter), data/mono (JetBrains Mono) */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    /* Smooth scroll for in-page interactions */
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-canvas text-ink dark:bg-canvas-dark dark:text-ink-dark;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  h1, h2, h3 {
+    @apply font-display;
+  }
+
+  /* Visible keyboard focus ring everywhere, for accessibility */
+  :focus-visible {
+    outline: 2px solid #6366F1;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* Respect users who've asked for reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer utilities {
+  /* Slim custom scrollbar for the task list */
+  .scroll-thin::-webkit-scrollbar {
+    width: 6px;
+  }
+  .scroll-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scroll-thin::-webkit-scrollbar-thumb {
+    @apply bg-border dark:bg-border-dark rounded-full;
+  }
+
+  /* Applied to a task card while it is the active drag source */
+  .is-dragging {
+    opacity: 0.4;
+  }
+
+  /* Applied to a task card currently being hovered over by a dragged item */
+  .drag-over {
+    @apply ring-2 ring-accent ring-offset-2 ring-offset-canvas dark:ring-offset-canvas-dark;
+  }
+}
